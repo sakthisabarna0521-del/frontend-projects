@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Random User Card</title>
+         <style>
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+      body {
+        background-color: #111;
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px;
+      }
+
+      h1 {
+        color: yellow;
+        margin-bottom: 20px;
+      }
+
+      button {
+        background-color: yellow;
+        color: black;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        margin-bottom: 30px;
+      }
+
+      button:hover {
+        background-color: orange;
+      }
+
+      .card {
+        background-color: #222;
+        border-radius: 16px;
+        padding: 30px;
+        text-align: center;
+        width: 300px;
+        display: none;
+      }
+
+      .card img {
+        border-radius: 50%;
+        width: 100px;
+        height: 100px;
+        margin-bottom: 16px;
+        border: 3px solid yellow;
+      }
+
+      .card h2 {
+        color: yellow;
+        margin-bottom: 8px;
+      }
+
+      .card p {
+        color: lightgray;
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+    </style>
+    </head>
+    <body>
+
+        <h1>Random User Finder!</h1>
+        <button onclick="getUser()">Get Random User!</button>
+
+        <div class="card" id="card">
+            <img id="photo" src="" alt="User Photo">
+            <h2 id="name"></h2>
+            <p id="email"></p>
+            <p id="location"></p>
+        </div> 
+        
+        <script>
+              function getUser() {
+                fetch("https://randomuser.me/api/")
+                .then(function(response) {
+                    return response.json();
+                })
+                .then(function(data) {
+            let user = data.results[0];
+
+            document.getElementById("photo").src = user.picture.large;
+            document.getElementById("name").innerHTML = 
+              user.name.first + " " + user.name.last;
+            document.getElementById("email").innerHTML = 
+              "📧 " + user.email;
+            document.getElementById("location").innerHTML = 
+              "📍 " + user.location.city + ", " + user.location.country;
+
+            document.getElementById("card").style.display = "block";
+          });
+      }
+        </script>    
+    </body>
+</html>

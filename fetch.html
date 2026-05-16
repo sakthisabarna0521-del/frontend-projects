@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Fetch</title>
+         <style>
+      body {
+        background-color: #111;
+        color: white;
+        font-family: sans-serif;
+        padding: 40px;
+        text-align: center;
+      }
+
+      button {
+        background-color: yellow;
+        color: black;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      #result {
+        margin-top: 30px;
+        font-size: 20px;
+        color: lightgreen;
+      }
+    </style>
+    </head>
+
+    <body>
+          <h1>Random user Finder!</h1>
+          <button onclick="getUser()">Get Random User!</button>
+
+          <div id="result">Click the button!</div>
+
+          <script>
+            function getUser() {
+                document.getElementById("result").innerHTML= "Loading...";
+
+                fetch("https://randomuser.me/api")
+                .then(function(response) {
+                    return response.json();
+                })
+
+                .then (function(data) {
+                    let name = data.results[0].name.first + " " + data.results[0].name.last;
+                    let email = data.results[0].email;
+                    document.getElementById("result").innerHTML = "Name : " + name + "<br>Email :" + email;
+                });
+            }
+          </script>
+    </body>
+</html>

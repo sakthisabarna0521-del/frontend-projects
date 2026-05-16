@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>JavaScript</title>
+        <style>
+            body {
+                background-color: #222;
+                color: white;
+                font-family: sans-serif;
+                padding: 40px;
+                text-align: center;
+            }
+
+            button {
+                background-color: yellow;
+                color: black;
+                padding: 12px 24px;
+                border: none;
+                border-radius: 8px;
+                font-size: 16px;
+                cursor: pointer;
+                margin: 10px;
+                text-align: center;
+            }
+
+            #message {
+                margin-top: 30px;
+                font-size: 24px;
+                color: yellow;
+            }
+            
+        </style>
+    </head>
+    <body>
+        <h1>First JavaScript!</h1>
+        <button onclick="showSkill()">Show my skills!</button>
+
+        <div id="message">Hello da!</div>
+
+        <script>
+            let skill = ["HTML" , "CSS" , "JavaScript" , "React"];
+
+            function showSkill() {
+                let result = "";
+
+                skill.forEach(function(thiramai) {
+                    result = result + "<li>" + thiramai + "</li>";
+                });
+
+                document.getElementById("message").innerHTML = "<ul>" + result + "</ul>";
+            }
+        </script>
+    </body>
+</html>
